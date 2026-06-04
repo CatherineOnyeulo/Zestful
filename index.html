@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zestful</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+    :root {
+      --color-primary: #FFCB3E;
+      --color-coral: #FF6B4A;
+      --color-mint: #4ECFA8;
+      --color-lavender: #A89BF5;
+      --color-white: #FFFFFF;
+      --color-bg: #FFFAF0;
+      --color-text: #2D2D2D;
+      --color-text-secondary: #8B8B8B;
+      --color-pink: #FFB3C6;
+      --color-yellow-dark: #E6B532;
+      --color-card-bg: #FFFFFF;
+      --color-border: #F0E8D8;
+      --font-primary: 'Nunito', sans-serif;
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+      --transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    input,
+    textarea,
+    button,
+    select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* ===== SIDEBAR (desktop) ===== */
+    .sidebar {
+      display: none;
+      width: 240px;
+      min-height: 100vh;
+      background: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      padding: 28px 20px;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .sidebar-brand svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--color-text);
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sidebar-nav button {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-card);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      transition: all var(--transition);
+      text-align: left;
+      width: 100%;
+    }
+
+    .sidebar-nav button:hover {
+      background: rgba(255, 203, 62, 0.15);
+      color: var(--color-text);
+    }
+
+    .sidebar-nav button.active {
+      background: var(--color-primary);
+      color: var(--color-text);
+      box-shadow: 0 4px 14px rgba(255, 203, 62, 0.35);
+    }
+
+    .sidebar-nav .nav-icon {
+      font-size: 1.2rem;
+    }
+
+    .sidebar-footer {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1;
+      min-height: 100vh;
+      padding: 24px 16px 100px;
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ===== TAB CONTENT ===== */
+    .tab-content {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== TAB 1: HOME ===== */
+    .greeting {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .greeting-sub {
+      color: var(--color-text-secondary);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .mascot-card {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .mascot-card svg {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .speech-bubble {
+      background: var(--color-bg);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      position: relative;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      flex: 1;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 8px solid transparent;
+      border-right-color: var(--color-bg);
+      border-left: 0;
+    }
+
+    .mascot-card.bounce .speech-bubble {
+      animation: bubblePop 0.5s ease;
+    }
+
+    @keyframes bubblePop {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .streak-card {
+      background: linear-gradient(135deg, #FFF5E6, #FFE8CC);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .streak-emoji {
+      font-size: 2rem;
+    }
+
+    .streak-text {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--color-coral);
+    }
+
+    .streak-sub {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .tasks-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .tasks-header h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .task-counter {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      background: var(--color-white);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .task-item {
+      background: var(--color-white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border-left: 4px solid transparent;
+    }
+
+    .task-item:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2.5px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 0.75rem;
+      color: transparent;
+    }
+
+    .task-check.checked {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    .task-text {
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task-text.done {
+      color: var(--color-text-secondary);
+      text-decoration: line-through;
+    }
+
+    .task-delete {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--color-text-secondary);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .task-delete:hover {
+      background: rgba(255, 107, 74, 0.1);
+      color: var(--color-coral);
+    }
+
+    .task-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .task-input-row input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--color-border);
+      background: var(--color-white);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .task-input-row input::placeholder {
+      color: #ccc;
+      font-weight: 400;
+    }
+
+    .btn-add {
+      background: var(--color-primary);
+      color: var(--color-text);
+      font-weight: 900;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(255, 203, 62, 0.3);
+    }
+
+    .btn-add:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== TAB 2: GOALS ===== */
+    .goals-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .goals-header h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .btn-coral {
+      background: var(--color-coral);
+      color: var(--color-white);
+      font-weight: 900;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      box-shadow: 0 3px 10px rgba(255, 107, 74, 0.25);
+    }
+
+    .btn-coral:active {
+      transform: scale(0.96);
+    }
+
+    .goal-card {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      transition: all var(--transition);
+    }
+
+    .goal-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .goal-emoji {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .goal-title {
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .goal-timeline {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      background: var(--color-bg);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #F0F0F0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--color-mint);
+      width: 0%;
+      transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+
+    .goal-progress-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+    }
+
+    .btn-breakdown {
+      font-weight: 700;
+      color: var(--color-lavender);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition);
+    }
+
+    .btn-breakdown:hover {
+      color: #8A7BE0;
+    }
+
+    .goal-milestones {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border);
+      display: none;
+    }
+
+    .goal-milestones.open {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .milestone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--color-white);
+      border-radius: 24px;
+      padding: 32px 28px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal h3 {
+      font-weight: 900;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .modal label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--color-text-secondary);
+    }
+
+    .modal input,
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--color-border);
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: var(--color-bg);
+    }
+
+    .modal textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .modal .btn-coral {
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      padding: 16px;
+    }
+
+    .modal .btn-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 1.4rem;
+      color: var(--color-text-secondary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .modal .btn-close:hover {
+      background: var(--color-bg);
+    }
+
+    .modal-inner {
+      position: relative;
+    }
+
+    .modal {
+      position: relative;
+    }
+
+    /* ===== TAB 3: PLANNER ===== */
+    .planner-header {
+      margin-bottom: 20px;
+    }
+
+    .planner-header h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .planner-date {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      font-weight: 700;
+    }
+
+    .planner-input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .planner-input-row input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--color-border);
+      background: var(--color-white);
+      font-weight: 700;
+    }
+
+    .planner-input-row input::placeholder {
+      color: #ccc;
+      font-weight: 400;
+    }
+
+    .unscheduled-tasks {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      min-height: 50px;
+    }
+
+    .unscheduled-tasks h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .unscheduled-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unscheduled-pill {
+      background: var(--color-bg);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2px dashed var(--color-border);
+    }
+
+    .unscheduled-pill:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .time-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--color-white);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      min-height: 52px;
+      transition: all var(--transition);
+    }
+
+    .time-block:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .time-block.has-task {
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .time-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--color-text-secondary);
+      width: 44px;
+      flex-shrink: 0;
+    }
+
+    .time-task {
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 0;
+    }
+
+    .time-task-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 0;
+      outline: none;
+    }
+
+    .time-task-input::placeholder {
+      color: #ddd;
+    }
+
+    .time-block-empty {
+      cursor: pointer;
+    }
+
+    .time-block-empty .time-task {
+      color: var(--color-text-secondary);
+    }
+
+    .time-block-yellow {
+      border-left-color: var(--color-primary);
+    }
+
+    .time-block-mint {
+      border-left-color: var(--color-mint);
+    }
+
+    .time-block-lavender {
+      border-left-color: var(--color-lavender);
+    }
+
+    .planner-tip {
+      margin-top: 24px;
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .planner-tip svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .planner-tip-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* ===== TAB 4: ME ===== */
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 14px rgba(255, 203, 62, 0.3);
+    }
+
+    .profile-name {
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .profile-since {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .toggle-section {
+      margin-bottom: 28px;
+    }
+
+    .toggle-section h3 {
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid var(--color-border);
+      background: var(--color-white);
+      transition: all var(--transition);
+    }
+
+    .toggle-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .postcard {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      border: 2px dashed var(--color-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .postcard::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 30px,
+          rgba(0, 0, 0, 0.015) 30px,
+          rgba(0, 0, 0, 0.015) 31px);
+      pointer-events: none;
+    }
+
+    .postcard h3 {
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .postcard textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--color-border);
+      font-weight: 700;
+      resize: vertical;
+      background: var(--color-bg);
+      margin-bottom: 14px;
+    }
+
+    .postcard textarea::placeholder {
+      color: #ccc;
+      font-weight: 400;
+    }
+
+    .postcard-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .postcard-row label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    .postcard-row input[type="date"] {
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--color-border);
+      font-weight: 700;
+      background: var(--color-bg);
+      flex: 1;
+    }
+
+    .btn-save-letter {
+      background: var(--color-lavender);
+      color: var(--color-white);
+      font-weight: 900;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-size: 1rem;
+      transition: all var(--transition);
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(168, 155, 245, 0.25);
+    }
+
+    .btn-save-letter:active {
+      transform: scale(0.96);
+    }
+
+    .me-zest {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .me-zest svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .me-zest-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* ===== BOTTOM NAV (mobile) ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      z-index: 100;
+      padding: 6px 0;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      transition: all var(--transition);
+    }
+
+    .bottom-nav button .nav-icon {
+      font-size: 1.35rem;
+    }
+
+    .bottom-nav button.active {
+      color: var(--color-text);
+    }
+
+    .bottom-nav button.active .nav-icon {
+      color: var(--color-primary);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 768px) {
+      .sidebar {
+        display: flex;
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      .main {
+        padding: 40px 32px 48px;
+      }
+
+      .greeting {
+        font-size: 2rem;
+      }
+
+      .mascot-card {
+        padding: 24px;
+      }
+
+      .mascot-card svg {
+        width: 88px;
+        height: 88px;
+      }
+
+      .goal-card {
+        padding: 28px;
+      }
+
+      .postcard {
+        padding: 32px;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes zestBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      15% {
+        transform: translateY(-20px) scale(1.05);
+      }
+
+      30% {
+        transform: translateY(0) scale(1);
+      }
+
+      45% {
+        transform: translateY(-12px) scale(1.03);
+      }
+
+      60% {
+        transform: translateY(0) scale(1);
+      }
+
+      75% {
+        transform: translateY(-5px);
+      }
+
+      90% {
+        transform: translateY(0);
+      }
+    }
+
+    .zest-bounce svg {
+      animation: zestBounce 0.8s ease;
+    }
+
+    .stagger-card {
+      opacity: 0;
+      animation: fadeSlideIn 0.4s ease forwards;
+    }
+
+    .stagger-card:nth-child(1) {
+      animation-delay: 0.03s;
+    }
+
+    .stagger-card:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .stagger-card:nth-child(3) {
+      animation-delay: 0.13s;
+    }
+
+    .stagger-card:nth-child(4) {
+      animation-delay: 0.18s;
+    }
+
+    .stagger-card:nth-child(5) {
+      animation-delay: 0.23s;
+    }
+
+    /* ===== MISC ===== */
+    .empty-state {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--color-text-secondary);
+      font-weight: 700;
+    }
+
+    .goal-color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .goal-color-coral {
+      background: var(--color-coral);
+    }
+
+    .goal-color-mint {
+      background: var(--color-mint);
+    }
+
+    .goal-color-lavender {
+      background: var(--color-lavender);
+    }
+
+    .goal-color-yellow {
+      background: var(--color-primary);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-45 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(0 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(45 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(90 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(135 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(180 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(225 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(270 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <g transform="rotate(315 40 42)">
+          <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+        </g>
+        <circle cx="40" cy="42" r="26" fill="#FFCB3E" stroke="#E6B532" stroke-width="2" />
+        <circle cx="30" cy="37" r="6.5" fill="white" />
+        <circle cx="50" cy="37" r="6.5" fill="white" />
+        <circle cx="30" cy="37" r="3.2" fill="#2D2D2D" />
+        <circle cx="50" cy="37" r="3.2" fill="#2D2D2D" />
+        <circle cx="20" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+        <circle cx="60" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+        <path d="M 28 49 Q 40 60 52 49" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round" />
+        <rect x="8" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(-18 14 50)" />
+        <rect x="60" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(18 66 50)" />
+      </svg>
+      <h1>Zestful</h1>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="active" data-tab="home"><span class="nav-icon">🏠</span> Home</button>
+      <button data-tab="goals"><span class="nav-icon">🎯</span> Goals</button>
+      <button data-tab="planner"><span class="nav-icon">📋</span> Planner</button>
+      <button data-tab="me"><span class="nav-icon">🌟</span> Me</button>
+    </nav>
+    <div class="sidebar-footer">Zestful &mdash; made with 💛</div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <!-- HOME TAB -->
+    <section class="tab-content active" id="tab-home">
+      <div class="greeting" id="greeting">Good morning, Alex! ☀️</div>
+      <div class="greeting-sub">Let's make today zestful ✨</div>
+
+      <div class="mascot-card" id="mascot-card">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-45 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(0 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(45 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(90 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(135 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(180 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(225 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(270 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(315 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <circle cx="40" cy="42" r="26" fill="#FFCB3E" stroke="#E6B532" stroke-width="2" />
+          <circle cx="30" cy="37" r="6.5" fill="white" />
+          <circle cx="50" cy="37" r="6.5" fill="white" />
+          <circle cx="30" cy="37" r="3.2" fill="#2D2D2D" />
+          <circle cx="50" cy="37" r="3.2" fill="#2D2D2D" />
+          <circle cx="20" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+          <circle cx="60" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+          <path d="M 28 49 Q 40 60 52 49" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="8" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(-18 14 50)" />
+          <rect x="60" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(18 66 50)" />
+        </svg>
+        <div class="speech-bubble" id="speech-bubble">You're doing amazing!</div>
+      </div>
+
+      <div class="streak-card">
+        <span class="streak-emoji">🔥</span>
+        <div>
+          <div class="streak-text" id="streak-text">5 day streak!</div>
+          <div class="streak-sub">Keep it going, Alex!</div>
+        </div>
+      </div>
+
+      <div class="tasks-header">
+        <h2>Today's Tasks</h2>
+        <span class="task-counter" id="task-counter">0 completed / 0 total</span>
+      </div>
+
+      <div class="task-list" id="task-list"></div>
+
+      <div class="task-input-row">
+        <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off">
+        <button class="btn-add" id="btn-add-task">Add</button>
+      </div>
+    </section>
+
+    <!-- GOALS TAB -->
+    <section class="tab-content" id="tab-goals">
+      <div class="goals-header">
+        <h2>Your Goals</h2>
+        <button class="btn-coral" id="btn-show-modal">+ New Goal</button>
+      </div>
+      <div id="goals-list"></div>
+    </section>
+
+    <!-- PLANNER TAB -->
+    <section class="tab-content" id="tab-planner">
+      <div class="planner-header">
+        <h2>Plan Your Day</h2>
+        <div class="planner-date" id="planner-date"></div>
+      </div>
+
+      <div class="planner-input-row">
+        <input type="text" id="planner-input" placeholder="What's on your plate today?" autocomplete="off">
+        <button class="btn-add" id="btn-planner-add">Add</button>
+      </div>
+
+      <div class="unscheduled-tasks" id="unscheduled-section">
+        <h4>📦 Unscheduled</h4>
+        <div class="unscheduled-items" id="unscheduled-items"></div>
+      </div>
+
+      <div class="time-blocks" id="time-blocks"></div>
+
+      <div class="planner-tip">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-45 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(0 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(45 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(90 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(135 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(180 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(225 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(270 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(315 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <circle cx="40" cy="42" r="26" fill="#FFCB3E" stroke="#E6B532" stroke-width="2" />
+          <circle cx="30" cy="37" r="6.5" fill="white" />
+          <circle cx="50" cy="37" r="6.5" fill="white" />
+          <circle cx="30" cy="37" r="3.2" fill="#2D2D2D" />
+          <circle cx="50" cy="37" r="3.2" fill="#2D2D2D" />
+          <circle cx="20" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+          <circle cx="60" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+          <path d="M 28 49 Q 40 60 52 49" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="8" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(-18 14 50)" />
+          <rect x="60" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(18 66 50)" />
+        </svg>
+        <span class="planner-tip-text">💡 Don't forget to protect your deep work time! 🧠</span>
+      </div>
+    </section>
+
+    <!-- ME TAB -->
+    <section class="tab-content" id="tab-me">
+      <div class="profile-section">
+        <div class="profile-avatar">🌟</div>
+        <div>
+          <div class="profile-name">Alex</div>
+          <div class="profile-since" id="profile-since"></div>
+        </div>
+      </div>
+
+      <div class="toggle-section">
+        <h3>Zest's Vibe</h3>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="hype-mode" data-mode="hype">Hype Mode 🔥</button>
+          <button class="toggle-btn" id="chill-mode" data-mode="chill">Chill Mode 🌿</button>
+        </div>
+      </div>
+
+      <div class="postcard">
+        <h3>💌 Letter to My Future Self</h3>
+        <textarea id="letter-textarea" placeholder="Dear future me..."></textarea>
+        <div class="postcard-row">
+          <label>Open on:</label>
+          <input type="date" id="letter-date">
+        </div>
+        <button class="btn-save-letter" id="btn-save-letter">Seal &amp; Save 💌</button>
+      </div>
+
+      <div class="me-zest">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-45 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(0 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(45 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(90 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(135 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(180 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(225 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(270 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <g transform="rotate(315 40 42)">
+            <rect x="35" y="6" width="10" height="16" rx="5" fill="#FFCB3E" stroke="#E6B532" stroke-width="1.2" />
+          </g>
+          <circle cx="40" cy="42" r="26" fill="#FFCB3E" stroke="#E6B532" stroke-width="2" />
+          <circle cx="30" cy="37" r="6.5" fill="white" />
+          <circle cx="50" cy="37" r="6.5" fill="white" />
+          <circle cx="30" cy="37" r="3.2" fill="#2D2D2D" />
+          <circle cx="50" cy="37" r="3.2" fill="#2D2D2D" />
+          <circle cx="20" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+          <circle cx="60" cy="46" r="4.5" fill="#FFB3C6" opacity="0.8" />
+          <path d="M 28 49 Q 40 60 52 49" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="8" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(-18 14 50)" />
+          <rect x="60" y="48" width="12" height="5" rx="2.5" fill="#E6B532" transform="rotate(18 66 50)" />
+        </svg>
+        <span class="me-zest-text">💌 Your future self will love this 💌</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="active" data-tab="home"><span class="nav-icon">🏠</span>Home</button>
+    <button data-tab="goals"><span class="nav-icon">🎯</span>Goals</button>
+    <button data-tab="planner"><span class="nav-icon">📋</span>Planner</button>
+    <button data-tab="me"><span class="nav-icon">🌟</span>Me</button>
+  </nav>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-inner">
+        <button class="btn-close" id="btn-modal-close">&times;</button>
+        <h3>🎯 New Goal</h3>
+        <label for="goal-name">Goal name</label>
+        <input type="text" id="goal-name" placeholder="e.g. Learn Spanish">
+        <label for="goal-timeline">Timeline</label>
+        <select id="goal-timeline">
+          <option value="1 month">1 month</option>
+          <option value="3 months" selected>3 months</option>
+          <option value="6 months">6 months</option>
+          <option value="12 months">12 months</option>
+        </select>
+        <label for="goal-steps">Milestones (one per line)</label>
+        <textarea id="goal-steps" placeholder="Week 1-2: Get started..."></textarea>
+        <button class="btn-coral" id="btn-submit-goal">Let's Go! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== STATE =====
+    const GOAL_COLORS = ['#FF6B4A', '#4ECFA8', '#A89BF5', '#FFCB3E'];
+    let tasks = [
+      { id: 1, text: 'Review Figma mockups', done: false, goalColor: '#FF6B4A' },
+      { id: 2, text: 'Read chapter 5 of Atomic Habits', done: false, goalColor: '#4ECFA8' },
+      { id: 3, text: 'Write product spec draft', done: true, goalColor: '#A89BF5' },
+      { id: 4, text: 'Practice CSS animations', done: false, goalColor: '#FFCB3E' },
+    ];
+
+    let goals = [
+      {
+        id: 1,
+        emoji: '🎨',
+        title: 'Become a confident designer',
+        timeline: '3 months',
+        progress: 40,
+        milestones: [
+          'Week 1-4: Complete UI design fundamentals course',
+          'Week 5-8: Redesign 3 existing apps for practice',
+          'Week 9-12: Build portfolio with 5 case studies',
+        ],
+      },
+      {
+        id: 2,
+        emoji: '📚',
+        title: 'Read 12 books this year',
+        timeline: '12 months',
+        progress: 25,
+        milestones: [
+          'Month 1-4: Read 4 books on personal development',
+          'Month 5-8: Read 4 fiction classics',
+          'Month 9-12: Read 4 books in your field',
+        ],
+      },
+      {
+        id: 3,
+        emoji: '🚀',
+        title: 'Launch my first product',
+        timeline: '6 months',
+        progress: 10,
+        milestones: [
+          'Month 1-2: Validate idea and research market',
+          'Month 3-4: Build MVP',
+          'Month 5-6: Launch and gather feedback',
+        ],
+      },
+    ];
+
+    let plannerTasks = [
+      { time: '9 AM', text: 'Deep work — Figma practice', color: 'yellow' },
+      { time: '12 PM', text: 'Lunch break 🍜', color: 'mint' },
+      { time: '3 PM', text: 'Read for 30 mins', color: 'lavender' },
+    ];
+
+    let unscheduled = [];
+    let letterData = { text: '', openDate: '' };
+    let hypeMode = true;
+    let currentTab = 'home';
+    let nextTaskId = 5;
+    let nextGoalId = 4;
+    let bubbleIndex = 0;
+    const bubbleMessages = [
+      "You're doing amazing!",
+      'One task at a time 💛',
+      'Zest believes in you!',
+    ];
+
+    // ===== UTILITY =====
+    function formatTime(hour) {
+      if (hour === 0) return '12 AM';
+      if (hour < 12) return hour + ' AM';
+      if (hour === 12) return '12 PM';
+      return (hour - 12) + ' PM';
+    }
+
+    function getGreeting() {
+      const h = new Date().getHours();
+      if (h < 12) return 'Good morning, Alex! ☀️';
+      if (h < 17) return 'Good afternoon, Alex! 🌤️';
+      return 'Good evening, Alex! 🌙';
+    }
+
+    function formatDate(d) {
+      const opts = { weekday: 'long', month: 'long', day: 'numeric' };
+      return d.toLocaleDateString('en-US', opts);
+    }
+
+    // ===== TAB SWITCHING =====
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      document.querySelectorAll('.sidebar-nav button, .bottom-nav button').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === tabId);
+      });
+
+      if (tabId === 'home') renderHome();
+      if (tabId === 'goals') renderGoals();
+      if (tabId === 'planner') renderPlanner();
+      if (tabId === 'me') renderMe();
+    }
+
+    // ===== HOME =====
+    function renderHome() {
+      renderTasks();
+      updateTaskCounter();
+      updateSpeechBubble();
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('task-list');
+      if (!tasks.length) {
+        container.innerHTML = '<div class="empty-state">No tasks yet! Add one above ☝️</div>';
+        return;
+      }
+      container.innerHTML = tasks.map(t => `
+    <div class="task-item stagger-card" style="border-left-color: ${t.goalColor}">
+      <div class="task-check ${t.done ? 'checked' : ''}" data-id="${t.id}">${t.done ? '✓' : ''}</div>
+      <span class="task-text ${t.done ? 'done' : ''}">${t.text}</span>
+      <button class="task-delete" data-id="${t.id}">&times;</button>
+    </div>
+  `).join('');
+
+      container.querySelectorAll('.task-check').forEach(el => {
+        el.addEventListener('click', function () {
+          toggleTask(parseInt(this.dataset.id));
+        });
+      });
+      container.querySelectorAll('.task-delete').forEach(el => {
+        el.addEventListener('click', function () {
+          deleteTask(parseInt(this.dataset.id));
+        });
+      });
+    }
+
+    function updateTaskCounter() {
+      const done = tasks.filter(t => t.done).length;
+      const total = tasks.length;
+      document.getElementById('task-counter').textContent = `${done} completed / ${total} total`;
+    }
+
+    function addTask() {
+      const input = document.getElementById('task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const color = GOAL_COLORS[nextTaskId % GOAL_COLORS.length];
+      tasks.push({ id: nextTaskId++, text, done: false, goalColor: color });
+      input.value = '';
+      renderTasks();
+      updateTaskCounter();
+      updateSpeechBubble();
+    }
+
+    function toggleTask(id) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      renderTasks();
+      updateTaskCounter();
+      updateSpeechBubble();
+      checkAllDone();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      renderTasks();
+      updateTaskCounter();
+      updateSpeechBubble();
+    }
+
+    function checkAllDone() {
+      const card = document.getElementById('mascot-card');
+      const bubble = document.getElementById('speech-bubble');
+      const allDone = tasks.length > 0 && tasks.every(t => t.done);
+      if (allDone) {
+        card.classList.add('zest-bounce');
+        bubble.textContent = 'YOU DID THAT! 🕺 Zest is doing a little dance!';
+        setTimeout(() => card.classList.remove('zest-bounce'), 1000);
+      } else {
+        updateSpeechBubble();
+      }
+    }
+
+    function updateSpeechBubble() {
+      const allDone = tasks.length > 0 && tasks.every(t => t.done);
+      if (allDone) return;
+      const bubble = document.getElementById('speech-bubble');
+      const msgs = bubbleMessages;
+      if (tasks.length === 0) {
+        bubble.textContent = 'Add a task to get started! 🌟';
+        return;
+      }
+      bubble.textContent = msgs[bubbleIndex % msgs.length];
+    }
+
+    function cycleBubble() {
+      if (currentTab !== 'home') return;
+      const allDone = tasks.length > 0 && tasks.every(t => t.done);
+      if (allDone) return;
+      bubbleIndex++;
+      updateSpeechBubble();
+    }
+
+    // ===== GOALS =====
+    function renderGoals() {
+      const container = document.getElementById('goals-list');
+      container.innerHTML = goals.map(g => `
+    <div class="goal-card stagger-card" data-goal-id="${g.id}">
+      <div class="goal-emoji">${g.emoji}</div>
+      <div class="goal-title">${g.title}</div>
+      <span class="goal-timeline">${g.timeline}</span>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill animated" style="width: ${g.progress}%"></div>
+      </div>
+      <div class="goal-progress-text">${g.progress}% complete</div>
+      <button class="btn-breakdown" data-goal-id="${g.id}">
+        ${g.milestonesOpen ? '▲ Hide breakdown' : '▶ View breakdown'}
+      </button>
+      <div class="goal-milestones ${g.milestonesOpen ? 'open' : ''}">
+        ${g.milestones.map((m, i) => `
+          <div class="milestone-item">
+            <span class="milestone-dot" style="background: ${['#FF6B4A', '#4ECFA8', '#A89BF5', '#FFCB3E'][i % 4]}"></span>
+            ${m}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+      container.querySelectorAll('.btn-breakdown').forEach(el => {
+        el.addEventListener('click', function () {
+          const id = parseInt(this.dataset.goalId);
+          toggleMilestones(id);
+        });
+      });
+    }
+
+    function toggleMilestones(id) {
+      const g = goals.find(g => g.id === id);
+      if (!g) return;
+      g.milestonesOpen = !g.milestonesOpen;
+      renderGoals();
+    }
+
+    // ===== MODAL =====
+    function openModal() {
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.getElementById('goal-name').value = '';
+      document.getElementById('goal-steps').value = '';
+    }
+
+    function submitGoal() {
+      const name = document.getElementById('goal-name').value.trim();
+      const timeline = document.getElementById('goal-timeline').value;
+      const stepsText = document.getElementById('goal-steps').value.trim();
+      const emojis = ['🌟', '💪', '🏆', '🌈', '⭐', '🎯'];
+      if (!name) { alert('Please give your goal a name!'); return; }
+      const steps = stepsText ? stepsText.split('\n').filter(s => s.trim()) : ['Step 1: Get started ✨', 'Step 2: Keep going! 💪', 'Step 3: Celebrate 🎉'];
+      let progress = 0;
+      goals.push({
+        id: nextGoalId++,
+        emoji: emojis[Math.floor(Math.random() * emojis.length)],
+        title: name,
+        timeline: timeline,
+        progress: progress,
+        milestones: steps.slice(0, 3),
+        milestonesOpen: false,
+      });
+      closeModal();
+      renderGoals();
+    }
+
+    // ===== PLANNER =====
+    function renderPlanner() {
+      document.getElementById('planner-date').textContent = formatDate(new Date());
+      renderTimeBlocks();
+      renderUnscheduled();
+    }
+
+    function renderTimeBlocks() {
+      const container = document.getElementById('time-blocks');
+      let html = '';
+      for (let h = 8; h <= 21; h++) {
+        const timeStr = formatTime(h);
+        const scheduled = plannerTasks.find(p => p.time === timeStr);
+        const colorClass = scheduled ? 'time-block-' + scheduled.color : '';
+        const hasTaskClass = scheduled ? 'has-task' : 'time-block-empty';
+        html += `
+      <div class="time-block ${hasTaskClass} ${colorClass}" data-time="${timeStr}">
+        <span class="time-label">${timeStr}</span>
+        ${scheduled
+            ? `<span class="time-task">${scheduled.text}</span>`
+            : `<input class="time-task-input" type="text" placeholder="+ Add task..." autocomplete="off">`
+          }
+      </div>
+    `;
+      }
+      container.innerHTML = html;
+
+      container.querySelectorAll('.time-block-empty input').forEach(input => {
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            const text = this.value.trim();
+            if (!text) return;
+            const time = this.closest('.time-block').dataset.time;
+            plannerTasks.push({ time, text, color: 'yellow' });
+            renderPlanner();
+          }
+        });
+        input.addEventListener('blur', function () {
+          const text = this.value.trim();
+          if (!text) return;
+          const time = this.closest('.time-block').dataset.time;
+          plannerTasks.push({ time, text, color: 'yellow' });
+          renderPlanner();
+        });
+      });
+    }
+
+    function renderUnscheduled() {
+      const container = document.getElementById('unscheduled-items');
+      if (!unscheduled.length) {
+        container.innerHTML = '<span style="color:#ccc;font-size:0.85rem;">Nothing yet — add tasks above!</span>';
+        return;
+      }
+      container.innerHTML = unscheduled.map((item, i) =>
+        `<span class="unscheduled-pill" data-index="${i}">${item.text}</span>`
+      ).join('');
+
+      container.querySelectorAll('.unscheduled-pill').forEach(el => {
+        el.addEventListener('click', function () {
+          const idx = parseInt(this.dataset.index);
+          const item = unscheduled[idx];
+          if (!item) return;
+          const firstEmpty = document.querySelector('.time-block-empty');
+          if (firstEmpty) {
+            const time = firstEmpty.dataset.time;
+            plannerTasks.push({ time, text: item.text, color: 'yellow' });
+            unscheduled.splice(idx, 1);
+            renderPlanner();
+          } else {
+            alert('All time slots are full! Clear one first.');
+          }
+        });
+      });
+    }
+
+    function addUnscheduled() {
+      const input = document.getElementById('planner-input');
+      const text = input.value.trim();
+      if (!text) return;
+      unscheduled.push({ text });
+      input.value = '';
+      renderUnscheduled();
+    }
+
+    // ===== ME =====
+    function renderMe() {
+      const since = document.getElementById('profile-since');
+      const d = new Date();
+      since.textContent = `Member since ${d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`;
+    }
+
+    // ===== LETTER =====
+    function saveLetter() {
+      const text = document.getElementById('letter-textarea').value.trim();
+      const date = document.getElementById('letter-date').value;
+      if (!text) { alert('Write something first! 💌'); return; }
+      if (!date) { alert('Pick a date to open it!'); return; }
+      letterData = { text, openDate: date };
+      document.getElementById('letter-textarea').value = '';
+      document.getElementById('letter-date').value = '';
+      alert('💌 Your letter is sealed and saved! Future you will love it.');
+    }
+
+    // ===== VIBE TOGGLE =====
+    function setVibe(mode) {
+      hypeMode = mode === 'hype';
+      document.getElementById('hype-mode').classList.toggle('active', hypeMode);
+      document.getElementById('chill-mode').classList.toggle('active', !hypeMode);
+      const msgs = hypeMode
+        ? ["You're doing amazing!", 'One task at a time 💛', 'Zest believes in you!']
+        : ['Breathe in, breathe out 🌿', 'Slow and steady wins 🌱', 'Peaceful vibes only ✨'];
+      bubbleMessages.length = 0;
+      bubbleMessages.push.apply(bubbleMessages, msgs);
+      bubbleIndex = 0;
+      updateSpeechBubble();
+    }
+
+    // ===== INIT =====
+    function init() {
+      document.getElementById('greeting').textContent = getGreeting();
+
+      // Sidebar nav
+      document.querySelectorAll('.sidebar-nav button, .bottom-nav button').forEach(el => {
+        el.addEventListener('click', function () {
+          switchTab(this.dataset.tab);
+        });
+      });
+
+      // Tasks
+      document.getElementById('btn-add-task').addEventListener('click', addTask);
+      document.getElementById('task-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') addTask();
+      });
+
+      // Goals
+      document.getElementById('btn-show-modal').addEventListener('click', openModal);
+      document.getElementById('btn-modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-overlay').addEventListener('click', function (e) {
+        if (e.target === this) closeModal();
+      });
+      document.getElementById('btn-submit-goal').addEventListener('click', submitGoal);
+
+      // Planner
+      document.getElementById('btn-planner-add').addEventListener('click', addUnscheduled);
+      document.getElementById('planner-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') addUnscheduled();
+      });
+
+      // Me
+      document.getElementById('btn-save-letter').addEventListener('click', saveLetter);
+      document.getElementById('hype-mode').addEventListener('click', function () { setVibe('hype'); });
+      document.getElementById('chill-mode').addEventListener('click', function () { setVibe('chill'); });
+
+      // Bubble cycle
+      setInterval(cycleBubble, 5000);
+
+      // Render initial tab
+      renderHome();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+
+</html>
